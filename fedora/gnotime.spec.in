@@ -11,7 +11,6 @@ Source0:        http://dl.sf.net/gttr/%{name}-%{version}.tar.gz
 BuildRoot:      %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 
 BuildRequires:  webkit2gtk4.0-devel
-BuildRequires:  GConf2-devel
 BuildRequires:  libxml2-devel
 BuildRequires:  popt
 BuildRequires:  scrollkeeper >= 0:0.3.5
@@ -29,8 +28,6 @@ BuildRequires:  qof-devel
 
 Requires(post): scrollkeeper
 Requires(postun): scrollkeeper
-Requires(post): GConf2
-Requires(preun): GConf2
 Requires(post): /sbin/ldconfig
 Requires(postun): /sbin/ldconfig
 
@@ -53,9 +50,7 @@ make
 
 %install
 rm -rf $RPM_BUILD_ROOT
-export GCONF_DISABLE_MAKEFILE_SCHEMA_INSTALL=1
 %make_install
-unset GCONF_DISABLE_MAKEFILE_SCHEMA_INSTALL
 
 # Gnotime puts it's locale translations into gnotime-2.0.mo but it's gnome
 # help files into html/gnotime....
@@ -74,16 +69,10 @@ rm -rf $RPM_BUILD_ROOT%{_localstatedir}
 rm -rf $RPM_BUILD_ROOT
 
 %post
-export GCONF_CONFIG_SOURCE=`gconftool-2 --get-default-source`
-gconftool-2 --makefile-install-rule %{_sysconfdir}/gconf/schemas/%{name}.schemas &>/dev/null || :
-unset GCONF_CONFIG_SOURCES
 scrollkeeper-update -q -o %{_datadir}/omf/gnotime || :
 /sbin/ldconfig
 
 %preun
-export GCONF_CONFIG_SOURCE=`gconftool-2 --get-default-source`
-gconftool-2 --makefile-uninstall-rule %{_sysconfdir}/gconf/schemas/%{name}.schemas &>/dev/null || :
-unset GCONF_CONFIG_SOURCE
 
 %postun
 scrollkeeper-update -q || :
@@ -96,7 +85,6 @@ scrollkeeper-update -q || :
 %{_datadir}/%{name}
 %{_datadir}/applications/%{name}.desktop
 %{_mandir}/man[^3]/*
-%{_sysconfdir}/gconf/schemas/*
 %{_datadir}/glib-2.0/schemas/org.gnotime.app.gschema.xml
 %{_datadir}/pixmaps/gnotime_128x128.png
 

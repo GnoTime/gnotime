@@ -43,7 +43,6 @@ platform and should allow a successful compilation.
 ```
 guile-2.0-dev (or 2.2)
 libdbus-glib-1-dev
-libgconf2-dev
 libglib2.0-dev
 libgtk-3-dev
 libwebkit2gtk-4.0-de

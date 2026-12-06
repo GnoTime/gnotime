@@ -31,7 +31,6 @@
 #include "app.h"
 #include "cur-proj.h"
 #include "file-io.h"
-#include "gconf-io.h"
 #include "gtt.h"
 #include "prefs.h"
 #include "proj.h"
@@ -51,7 +50,7 @@ int save_count = 0;
  * (currently GSettings).
  *
  * 1) First try reading settings from GSettings
- * 2) Last try GConf
+ * 2) [... all older systems removed ...]
  */
 
 /* ======================================================= */
@@ -66,12 +65,7 @@ void gtt_load_config(void)
         return;
     }
 
-    /* Check for gconf2, and use that if it exists */
-    if (gtt_gconf_exists())
-    {
-        gtt_gconf_load();
-        return;
-    }
+    /* No fallbacks to older systems left... they used to be here. */
 
     config_data_url = XML_DATA_FILENAME;
 }
@@ -135,10 +129,6 @@ void gtt_post_ctree_config(void)
     if (FALSE == gtt_gsettings_initial_access())
     {
         xpn = gtt_gsettings_get_expander();
-    }
-    else if (gtt_gconf_exists())
-    {
-        xpn = gtt_gconf_get_expander();
     }
 
     if (xpn)

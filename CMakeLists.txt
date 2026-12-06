@@ -18,7 +18,6 @@ set(GTT_VERSION_SUFFIX "_dev")
 find_package(PkgConfig)
 
 pkg_check_modules(DBUS_GLIB REQUIRED dbus-glib-1>=0.100.2)
-pkg_check_modules(GCONF REQUIRED gconf-2.0>=3.2.6)
 pkg_check_modules(GLIB REQUIRED glib-2.0>=2.40.2)
 pkg_check_modules(GTK REQUIRED gtk+-2.0>=3.20.0)
 pkg_check_modules(WEBKIT_GTK REQUIRED webkit2gtk-4.0>=2.32.0)
