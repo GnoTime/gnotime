@@ -17,7 +17,6 @@ gnotime_SOURCES =     \
 	err-throw.c        \
 	export.c           \
 	file-io.c          \
-	gconf-io.c         \
 	ghtml.c            \
 	ghtml-deprecated.c \
 	gtt-date-edit.c    \
@@ -60,8 +59,6 @@ noinst_HEADERS =      \
 	err-throw.h        \
 	export.h           \
 	file-io.h          \
-	gconf-io.h         \
-	gconf-io-p.h       \
 	ghtml.h            \
 	ghtml-deprecated.h \
 	gtt-date-edit.h    \
@@ -103,7 +100,6 @@ AM_CFLAGS = -g -Wall     \
 	${WARN_CFLAGS}     \
 	${GLIB_CFLAGS}     \
 	${GTK_CFLAGS}     \
-	${GCONF_CFLAGS}       \
 	${WEBKITGTK_CFLAGS}   \
 	${LIBXML2_CFLAGS} \
 	${GUILE_CFLAGS} \
@@ -126,13 +122,11 @@ AM_CPPFLAGS =                                   \
 	-DWITH_DBUS=@WITH_DBUS@ \
 	${GLIB_CFLAGS}     \
 	${GTK_CFLAGS}     \
-	${GCONF_CFLAGS}       \
 	${GUILE_CFLAGS}
 
 gnotime_LDADD =          \
 	${GLIB_LIBS}     \
 	${GTK_LIBS}     \
-	${GCONF_LIBS}       \
 	$(LIBQOF_LIBS)        \
 	$(LIBDBUS_LIBS)       \
 	$(XSS_EXTENSION_LIBS) \

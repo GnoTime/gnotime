@@ -16,7 +16,6 @@ configure_file(
 )
 
 gnotime_deps = [
-  gconf_dep,
   glib_dep,
   gtk_dep,
   webkit_gtk_req,
@@ -42,7 +41,6 @@ gnotime_srcs = files(
   'err-throw.c',
   'export.c',
   'file-io.c',
-  'gconf-io.c',
   'ghtml.c',
   'ghtml-deprecated.c',
   'gtt-date-edit.c',

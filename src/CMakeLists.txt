@@ -23,7 +23,6 @@ add_executable(${PROJECT_NAME}
     err-throw.c
     export.c
     file-io.c
-    gconf-io.c
     ghtml.c
     ghtml-deprecated.c
     gtt-date-edit.c
@@ -58,7 +57,6 @@ add_executable(${PROJECT_NAME}
 target_include_directories(${PROJECT_NAME} SYSTEM
     PRIVATE ${CMAKE_CURRENT_BINARY_DIR}
     PRIVATE ${DBUS_GLIB_INCLUDE_DIRS}
-    PRIVATE ${GCONF_INCLUDE_DIRS}
     PRIVATE ${GLIB_INCLUDE_DIRS}
     PRIVATE ${GTK_INCLUDE_DIRS}
     PRIVATE ${WEBKIT_GTK_INCLUDE_DIRS}
@@ -70,7 +68,6 @@ target_include_directories(${PROJECT_NAME} SYSTEM
 target_link_libraries(${PROJECT_NAME}
     PRIVATE -lm
     PRIVATE ${DBUS_GLIB_LINK_LIBRARIES}
-    PRIVATE ${GCONF_LINK_LIBRARIES}
     PRIVATE ${GLIB_LINK_LIBRARIES}
     PRIVATE ${GTK_LINK_LIBRARIES}
     PRIVATE ${WEBKIT_GTK_LINK_LIBRARIES}

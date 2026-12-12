@@ -17,7 +17,6 @@ add_project_link_arguments(
 )
 
 dbus_glib_req = '>= 0.100.2'
-gconf_req = '>= 3.2.6'
 glib_req = '>= 2.40.2'
 gtk_req = '>= 3.20.0'
 webkit_gtk_req = '>= 2.32.0'
@@ -28,7 +27,6 @@ x11_req = '>= 1.6.2'
 xscrnsaver_req = '>= 1.2.2'
 
 dbus_glib_dep = dependency('dbus-glib-1', required: false, version: dbus_glib_req)
-gconf_dep = dependency('gconf-2.0', version: gconf_req)
 glib_dep = dependency('glib-2.0', version: glib_req)
 gtk_dep = dependency('gtk+-2.0', version: gtk_req)
 webkit_gtk_dep = dependency('webkit2gtk-4.0', version: gtk_html_req)

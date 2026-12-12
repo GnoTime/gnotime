@@ -44,7 +44,6 @@ dnl *****************************************
 dnl pkg-config check time
 dnl *****************************************
 
-GCONF_REQUIRED=3.2.6
 GLIB_REQUIRED=2.40.2
 GTK_REQUIRED=3.10.0
 LIBXML2_REQUIRED=2.9.1
@@ -84,22 +83,6 @@ dnl *****************************************
 PKG_CHECK_MODULES(X11, x11 >= $X11_REQUIRED)
 AC_SUBST(X11_CFLAGS)
 AC_SUBST(X11_LIBS)
-
-dnl *********************************************
-dnl for anything which calls gconftool-2 correctly
-dnl *********************************************
-AC_PATH_PROG(GCONFTOOL, gconftool-2, no)
-
-if test x"$GCONFTOOL" = xno; then
-  AC_MSG_ERROR([gconftool-2 executable not found in your path - should be installed with GConf])
-fi
-
-dnl *****************************************
-dnl Check for gconf
-dnl *****************************************
-PKG_CHECK_MODULES(GCONF, gconf-2.0 >= $GCONF_REQUIRED)
-AC_SUBST(GCONF_CFLAGS)
-AC_SUBST(GCONF_LIBS)
 
 dnl **************************************************************
 dnl If QOF is found on the build system, then use it.
@@ -256,7 +239,6 @@ data/Makefile
 doc/C/Makefile
 doc/C/man/Makefile
 doc/Makefile
-gconf/Makefile
 ghtml/C/Makefile
 ghtml/Makefile
 po/Makefile.in

@@ -21,7 +21,6 @@
 #include "config.h"
 
 #include <errno.h>
-#include <gconf/gconf.h>
 #include <gio/gio.h>
 #include <libguile.h>
 #include <signal.h>
@@ -833,9 +832,6 @@ int main(int argc, char *argv[])
     //    G_OBJECT(client), "save_yourself", G_CALLBACK(save_state), (gpointer) argv[0]
     //);
     //g_signal_connect(G_OBJECT(client), "die", G_CALLBACK(session_die), NULL);
-
-    /* gconf init is needed by gtkhtml */
-    gconf_init(argc, argv, NULL);
 
 #ifdef HAVE_DECL_WNOHANG
     /* Create a signal handler to reap zombie processes.  Most portable */
